@@ -1,0 +1,1347 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hotel Vista Verde — Serra da Esperança, MG</title>
+    <meta
+      name="description"
+      content="Hotel Vista Verde em Serra da Esperança, MG. Hospitalidade mineira genuína, porta de entrada para a Serra da Esperança. Reserve agora a partir de R$ 250/noite."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      address {
+        color: var(--cream);
+      }
+
+      /* ── Reset & Base ── */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+
+      :root {
+        --gold: #c8a97e;
+        --gold-dk: #b8860b;
+        --green: #4a6741;
+        --green-dk: #3a5233;
+        --cream: #f9f5ef;
+        --charcoal: #3d3d3d;
+        --muted: #5a5a5a;
+        --dark: #2d2d2d;
+        --white: #ffffff;
+      }
+
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--cream);
+        color: var(--charcoal);
+        line-height: 1.6;
+      }
+
+      /* ── Utility ── */
+      .container {
+        max-width: 1120px;
+        margin-inline: auto;
+        padding-inline: 1.5rem;
+      }
+      .section-label {
+        display: inline-block;
+        font-size: 0.75rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        font-weight: 500;
+      }
+      .serif {
+        font-family: "Cormorant Garamond", serif;
+      }
+
+      .linen-bg {
+        background-color: var(--cream);
+        background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C8A97E' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      }
+
+      /* ── Stars ── */
+      .stars {
+        display: flex;
+        gap: 0.15rem;
+        align-items: center;
+      }
+      .star {
+        width: 1rem;
+        height: 1rem;
+        color: #f59e0b;
+        fill: #f59e0b;
+      }
+      .star--half {
+        fill: rgba(245, 158, 11, 0.45);
+      }
+      .star--empty {
+        fill: #e5e7eb;
+        color: #e5e7eb;
+      }
+
+      /* ── Buttons ── */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 1rem 2.5rem;
+        border-radius: 9999px;
+        font-size: 1rem;
+        font-weight: 500;
+        text-decoration: none;
+        transition:
+          background 0.25s,
+          box-shadow 0.25s,
+          transform 0.2s;
+      }
+      .btn-gold {
+        background: var(--gold);
+        color: var(--white);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      }
+      .btn-gold:hover {
+        background: var(--gold-dk);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+        transform: translateY(-1px);
+      }
+
+      /* ── Header / Hero ── */
+      .hero {
+        position: relative;
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+      }
+      .hero__bg {
+        position: absolute;
+        inset: 0;
+        background: url("https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1920&q=80")
+          center/cover no-repeat;
+      }
+      .hero__overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to bottom,
+          rgba(0, 0, 0, 0.52) 0%,
+          rgba(0, 0, 0, 0.28) 45%,
+          rgba(0, 0, 0, 0.62) 100%
+        );
+      }
+      .hero__glow-tl {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 16rem;
+        height: 16rem;
+        background: rgba(200, 169, 126, 0.1);
+        border-radius: 50%;
+        filter: blur(64px);
+        pointer-events: none;
+      }
+      .hero__glow-br {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        width: 24rem;
+        height: 24rem;
+        background: rgba(74, 103, 65, 0.1);
+        border-radius: 50%;
+        filter: blur(80px);
+        pointer-events: none;
+      }
+
+      /* ── Site nav ── */
+      .site-nav {
+        position: relative;
+        z-index: 10;
+        padding: 1.5rem 2rem;
+      }
+      .site-nav__inner {
+        max-width: 1120px;
+        margin-inline: auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .site-nav__brand h1 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.75rem;
+        color: var(--white);
+        font-weight: 600;
+        letter-spacing: 0.05em;
+      }
+      .site-nav__brand p {
+        font-size: 0.7rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.65);
+      }
+      .site-nav__links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+      }
+      .site-nav__links a {
+        color: rgba(255, 255, 255, 0.75);
+        text-decoration: none;
+        font-size: 0.85rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        transition: color 0.2s;
+      }
+      .site-nav__links a:hover {
+        color: var(--white);
+      }
+
+      @media (max-width: 640px) {
+        .site-nav__links {
+          display: none;
+        }
+      }
+
+      /* ── Hero body ── */
+      .hero__body {
+        position: relative;
+        z-index: 10;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 3rem 1.5rem 5rem;
+      }
+      .hero__badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        padding: 0.5rem 1.25rem;
+        border-radius: 9999px;
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 0.875rem;
+        margin-bottom: 2rem;
+      }
+      .hero__title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(3.5rem, 10vw, 7rem);
+        color: var(--white);
+        font-weight: 600;
+        line-height: 1.05;
+        margin-bottom: 1rem;
+      }
+      .hero__tagline {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(1.2rem, 3vw, 1.75rem);
+        color: rgba(255, 255, 255, 0.9);
+        font-style: italic;
+        margin-bottom: 1rem;
+      }
+      .hero__desc {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 1.1rem;
+        max-width: 36rem;
+        margin-bottom: 2.5rem;
+      }
+      .hero__cta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 1.25rem;
+      }
+      .hero__price {
+        color: rgba(255, 255, 255, 0.65);
+        font-size: 0.9rem;
+      }
+      .hero__price strong {
+        color: var(--gold);
+      }
+
+      .hero__scroll {
+        position: absolute;
+        bottom: 2rem;
+        left: 50%;
+        transform: translateX(-50%);
+        color: rgba(255, 255, 255, 0.55);
+        animation: bounce 2s infinite;
+        z-index: 10;
+        background: none;
+        border: none;
+        cursor: pointer;
+      }
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateX(-50%) translateY(0);
+        }
+        50% {
+          transform: translateX(-50%) translateY(8px);
+        }
+      }
+
+      /* ── Sections shared ── */
+      section {
+        padding-block: 6rem;
+      }
+      @media (max-width: 768px) {
+        section {
+          padding-block: 4rem;
+        }
+      }
+
+      .section-intro {
+        margin-bottom: 3.5rem;
+      }
+      .section-intro--center {
+        text-align: center;
+      }
+
+      /* ── About ── */
+      .about__grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+      }
+      @media (max-width: 768px) {
+        .about__grid {
+          grid-template-columns: 1fr;
+          gap: 2.5rem;
+        }
+      }
+
+      .about__heading {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(2.25rem, 5vw, 3.5rem);
+        line-height: 1.15;
+        margin-top: 1rem;
+        margin-bottom: 2rem;
+        color: var(--charcoal);
+      }
+      .about__heading em {
+        color: var(--green);
+        font-style: normal;
+      }
+      .about__text p + p {
+        margin-top: 1.25rem;
+      }
+      .about__text p {
+        color: var(--muted);
+        line-height: 1.8;
+      }
+
+      .about__img-wrap {
+        position: relative;
+      }
+      .about__img-frame {
+        position: absolute;
+        top: -1rem;
+        left: -1rem;
+        right: 1rem;
+        bottom: 1rem;
+        border: 2px solid rgba(200, 169, 126, 0.3);
+        border-radius: 1rem;
+        pointer-events: none;
+      }
+      .about__img {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 4/5;
+        object-fit: cover;
+        border-radius: 1rem;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.18);
+        display: block;
+      }
+      .about__badge {
+        position: absolute;
+        bottom: -1.5rem;
+        right: -1.5rem;
+        background: var(--white);
+        padding: 1.25rem 1.5rem;
+        border-radius: 0.75rem;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+      }
+      .about__badge strong {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.75rem;
+        color: var(--green);
+        display: block;
+      }
+      .about__badge span {
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+
+      /* ── Amenities ── */
+      .amenities {
+        background: var(--green);
+      }
+      .amenities .section-label {
+        color: var(--gold);
+      }
+      .amenities__heading {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(2rem, 4vw, 3rem);
+        color: var(--white);
+        margin-top: 1rem;
+      }
+      .amenities__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+        margin-top: 3.5rem;
+      }
+      .amenity-card {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(8px);
+        border-radius: 0.875rem;
+        padding: 2rem;
+        text-align: center;
+        transition:
+          background 0.3s,
+          transform 0.3s;
+      }
+      .amenity-card:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-4px);
+      }
+      .amenity-card__icon {
+        width: 4rem;
+        height: 4rem;
+        margin: 0 auto 1.25rem;
+        background: rgba(200, 169, 126, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.3s;
+      }
+      .amenity-card:hover .amenity-card__icon {
+        transform: scale(1.1);
+      }
+      .amenity-card__icon svg {
+        width: 1.75rem;
+        height: 1.75rem;
+        color: var(--gold);
+      }
+      .amenity-card h3 {
+        color: var(--white);
+        font-weight: 600;
+        margin-bottom: 0.35rem;
+      }
+      .amenity-card p {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 0.875rem;
+      }
+
+      /* ── Booking ── */
+      .booking__card {
+        background: var(--white);
+        border-radius: 1.25rem;
+        box-shadow: 0 32px 80px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      @media (max-width: 640px) {
+        .booking__card {
+          grid-template-columns: 1fr;
+        }
+      }
+      .booking__img {
+        min-height: 18rem;
+        background: url("https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800&q=80")
+          center/cover no-repeat;
+      }
+      .booking__body {
+        padding: 3rem;
+      }
+      .booking__body .section-label {
+        color: var(--green);
+      }
+      .booking__heading {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 2.25rem;
+        color: var(--charcoal);
+        margin-top: 0.75rem;
+        margin-bottom: 1.5rem;
+      }
+      .booking__price-block {
+        margin-bottom: 2rem;
+      }
+      .booking__price {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 3rem;
+        color: var(--green);
+        font-weight: 600;
+      }
+      .booking__per {
+        color: var(--muted);
+      }
+      .booking__tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        background: rgba(74, 103, 65, 0.1);
+        color: var(--green);
+        padding: 0.35rem 1rem;
+        border-radius: 9999px;
+        font-size: 0.8rem;
+        font-weight: 500;
+        margin-top: 0.75rem;
+      }
+      .booking__features {
+        list-style: none;
+        margin-bottom: 2rem;
+      }
+      .booking__features li {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        color: var(--muted);
+        padding: 0.5rem 0;
+      }
+      .booking__features li svg {
+        width: 1.25rem;
+        height: 1.25rem;
+        color: var(--gold);
+        flex-shrink: 0;
+      }
+      .booking__cta {
+        width: 100%;
+        text-align: center;
+        padding-inline: 0;
+        justify-content: center;
+      }
+      .booking__note {
+        text-align: center;
+        font-size: 0.85rem;
+        color: var(--muted);
+        margin-top: 0.75rem;
+      }
+
+      /* ── Location ── */
+      .location {
+        background: var(--charcoal);
+      }
+      .location .section-label {
+        color: var(--gold);
+      }
+      .location__heading {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(2rem, 4vw, 3rem);
+        color: var(--white);
+        margin-top: 1rem;
+        margin-bottom: 2.5rem;
+      }
+      .location__grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        align-items: center;
+      }
+      @media (max-width: 768px) {
+        .location__grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .location__details {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+      }
+      .location__item {
+        display: flex;
+        gap: 1.25rem;
+        align-items: flex-start;
+      }
+      .location__item-icon {
+        width: 3rem;
+        height: 3rem;
+        flex-shrink: 0;
+        background: rgba(200, 169, 126, 0.18);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .location__item-icon svg {
+        width: 1.4rem;
+        height: 1.4rem;
+        color: var(--gold);
+      }
+      .location__item h3 {
+        color: var(--white);
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+      }
+      .location__item p,
+      .location__item a {
+        color: rgba(255, 255, 255, 0.65);
+        line-height: 1.7;
+        text-decoration: none;
+      }
+      .location__item a {
+        color: var(--gold);
+        font-size: 1.1rem;
+        transition: color 0.2s;
+      }
+      .location__item a:hover {
+        color: var(--white);
+      }
+
+      .location__map-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--gold);
+        text-decoration: none;
+        font-weight: 500;
+        margin-top: 1.5rem;
+        transition: color 0.2s;
+      }
+      .location__map-link:hover {
+        color: var(--white);
+      }
+
+      .location__map-wrap {
+        border-radius: 1rem;
+        overflow: hidden;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.3);
+        aspect-ratio: 1;
+        background: rgba(255,255,255,0.05);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: rgba(255,255,255,0.3);
+        font-size: 0.9rem;
+        text-align: center;
+        padding: 2rem;
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .location__map-placeholder-icon {
+        width: 3rem;
+        height: 3rem;
+        color: var(--gold);
+        opacity: 0.5;
+      }
+
+      /* ── Testimonials ── */
+      .testimonials .section-label {
+        color: var(--green);
+      }
+      .testimonials__heading {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(2rem, 4vw, 3rem);
+        color: var(--charcoal);
+        margin-top: 1rem;
+        margin-bottom: 1.5rem;
+      }
+      .rating-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 1rem;
+        background: var(--white);
+        padding: 0.75rem 2rem;
+        border-radius: 9999px;
+        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.07);
+      }
+      .rating-pill__score {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 2.25rem;
+        font-weight: 700;
+        color: var(--green);
+      }
+      .rating-pill__divider {
+        width: 1px;
+        height: 2rem;
+        background: #e5e7eb;
+      }
+      .rating-pill__count {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      .rating-pill__count strong {
+        color: var(--charcoal);
+      }
+
+      .testimonials__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+      }
+      .testimonial-card {
+        background: var(--white);
+        border-radius: 1rem;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.07);
+        padding: 2rem;
+        transition: box-shadow 0.3s;
+        display: flex;
+        flex-direction: column;
+      }
+      .testimonial-card:hover {
+        box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12);
+      }
+      .testimonial-card__quote-icon {
+        color: rgba(200, 169, 126, 0.3);
+        margin-bottom: 1rem;
+      }
+      .testimonial-card blockquote {
+        color: var(--muted);
+        line-height: 1.8;
+        font-style: italic;
+        flex: 1;
+        margin-bottom: 1.5rem;
+      }
+      .testimonial-card__meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-top: 1px solid #f3f4f6;
+        padding-top: 1rem;
+      }
+      .testimonial-card__author strong {
+        display: block;
+        color: var(--charcoal);
+        font-style: normal;
+      }
+      .testimonial-card__author time {
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+
+      /* ── Portfolio Badge ── */
+      .portfolio-notice {
+        background: var(--gold);
+        color: var(--white);
+        text-align: center;
+        padding: 0.75rem 1rem;
+        font-size: 0.85rem;
+        letter-spacing: 0.05em;
+        font-weight: 500;
+      }
+      .portfolio-notice a {
+        color: var(--white);
+        text-decoration: underline;
+        opacity: 0.85;
+      }
+
+      /* ── Footer ── */
+      .site-footer {
+        background: var(--dark);
+        padding-block: 4rem;
+      }
+      .site-footer__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 3rem;
+        margin-bottom: 3rem;
+      }
+      .site-footer__brand h2 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.75rem;
+        color: var(--white);
+      }
+      .site-footer__brand p {
+        font-size: 0.7rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.4);
+        margin-bottom: 0.75rem;
+      }
+      .site-footer__brand span {
+        color: rgba(255, 255, 255, 0.65);
+        font-size: 0.9rem;
+      }
+      .site-footer h4 {
+        color: var(--white);
+        font-weight: 600;
+        margin-bottom: 1rem;
+      }
+      .site-footer address {
+        font-style: normal;
+        color: rgba(255, 255, 255, 0.65);
+        line-height: 2;
+      }
+      .site-footer address a {
+        color: var(--gold);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .site-footer address a:hover {
+        color: var(--white);
+      }
+      .site-footer__info {
+        color: rgba(255, 255, 255, 0.65);
+        line-height: 2;
+      }
+      .site-footer__info a {
+        color: var(--gold);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        transition: color 0.2s;
+      }
+      .site-footer__info a:hover {
+        color: var(--white);
+      }
+      .site-footer__bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        padding-top: 2rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+      .site-footer__copy {
+        color: rgba(255, 255, 255, 0.4);
+        font-size: 0.85rem;
+      }
+      .site-footer__rating {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: rgba(255, 255, 255, 0.4);
+        font-size: 0.85rem;
+      }
+
+      /* ── WhatsApp FAB ── */
+      .whatsapp-fab {
+        position: fixed;
+        bottom: 1.5rem;
+        right: 1.5rem;
+        z-index: 100;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 3.5rem;
+        height: 3.5rem;
+        background: #25d366;
+        color: var(--white);
+        border-radius: 50%;
+        text-decoration: none;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        transition:
+          background 0.25s,
+          transform 0.25s;
+      }
+      .whatsapp-fab:hover {
+        background: #128c7e;
+        transform: scale(1.1);
+      }
+      .whatsapp-fab svg {
+        width: 1.75rem;
+        height: 1.75rem;
+      }
+      .whatsapp-fab__tooltip {
+        position: absolute;
+        right: calc(100% + 0.75rem);
+        background: var(--white);
+        color: var(--charcoal);
+        padding: 0.5rem 1rem;
+        border-radius: 0.5rem;
+        font-size: 0.85rem;
+        font-weight: 500;
+        white-space: nowrap;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s;
+      }
+      .whatsapp-fab:hover .whatsapp-fab__tooltip {
+        opacity: 1;
+      }
+
+      /* ── Icon sizes ── */
+      svg {
+        display: block;
+      }
+    </style>
+  </head>
+
+  <body>
+
+    <!-- ═══ PORTFOLIO NOTICE ═══ -->
+    <div class="portfolio-notice">
+      🎨 Projeto de portfólio — dados fictícios para fins demonstrativos
+    </div>
+
+    <!-- ═══ HERO ═══ -->
+    <header class="hero">
+      <div class="hero__bg" role="img" aria-label="Fachada do Hotel Vista Verde"></div>
+      <div class="hero__overlay" aria-hidden="true"></div>
+      <div class="hero__glow-tl" aria-hidden="true"></div>
+      <div class="hero__glow-br" aria-hidden="true"></div>
+
+      <nav class="site-nav" aria-label="Navegação principal">
+        <div class="site-nav__inner">
+          <div class="site-nav__brand">
+            <h1>Hotel Vista Verde</h1>
+            <p>Serra da Esperança</p>
+          </div>
+          <ul class="site-nav__links" role="list">
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#comodidades">Comodidades</a></li>
+            <li><a href="#reservas">Reservas</a></li>
+            <li><a href="#localizacao">Localização</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="hero__body">
+        <div
+          class="hero__badge"
+          aria-label="Avaliação 4,5 de 5 com 320 avaliações"
+        >
+          <div class="stars" aria-hidden="true">
+            <svg class="star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+            <svg class="star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+            <svg class="star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+            <svg class="star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+            <svg class="star star--half" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+          </div>
+          <span>4,5 · 320 avaliações</span>
+        </div>
+
+        <p class="hero__title">Hotel Vista Verde</p>
+        <p class="hero__tagline">"Seu refúgio entre as montanhas de Minas"</p>
+        <p class="hero__desc">
+          Hospitalidade mineira genuína em Serra da Esperança, porta de entrada para as
+          trilhas e cachoeiras da região serrana
+        </p>
+
+        <div class="hero__cta">
+          <a href="#reservas" class="btn btn-gold">
+            Reserve Agora
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+            </svg>
+          </a>
+          <p class="hero__price">A partir de <strong>R$ 250</strong>/noite</p>
+        </div>
+      </div>
+
+      <button
+        class="hero__scroll"
+        aria-label="Rolar para baixo"
+        onclick="document.getElementById('sobre').scrollIntoView({ behavior: 'smooth' })"
+      >
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </button>
+    </header>
+
+    <main>
+      <!-- ═══ ABOUT ═══ -->
+      <section id="sobre" class="linen-bg">
+        <div class="container">
+          <div class="about__grid">
+            <div>
+              <span class="section-label" style="color: var(--green)">Bem-vindo</span>
+              <h2 class="about__heading">
+                Uma experiência<br /><em>autenticamente</em> mineira
+              </h2>
+              <div class="about__text">
+                <p>
+                  Situado no coração de Serra da Esperança, o Hotel Vista Verde é mais que uma
+                  hospedagem — é um refúgio onde a tradição mineira encontra o
+                  conforto contemporâneo.
+                </p>
+                <p>
+                  Aqui, cada detalhe foi pensado para que você se sinta acolhido
+                  como em casa: desde o aroma do café coado pela manhã até o
+                  silêncio sereno das noites estreladas da serra.
+                </p>
+                <p>
+                  Seja para explorar as trilhas e cachoeiras da região ou
+                  simplesmente descansar, nosso compromisso é transformar sua
+                  estadia em uma memória afetiva de Minas Gerais.
+                </p>
+              </div>
+            </div>
+
+            <div class="about__img-wrap">
+              <div class="about__img-frame" aria-hidden="true"></div>
+              <img
+                src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800&q=80"
+                alt="Quarto aconchegante do Hotel Vista Verde"
+                class="about__img"
+                loading="lazy"
+              />
+              <div class="about__badge" aria-label="Mais de 8 anos acolhendo viajantes">
+                <strong>+8</strong>
+                <span>anos acolhendo<br />viajantes</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ AMENITIES ═══ -->
+      <section id="comodidades" class="amenities">
+        <div class="container">
+          <div class="section-intro section-intro--center">
+            <span class="section-label">Conforto</span>
+            <h2 class="amenities__heading">Tudo para seu bem-estar</h2>
+          </div>
+
+          <ul class="amenities__grid" role="list">
+            <li class="amenity-card">
+              <div class="amenity-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/>
+                </svg>
+              </div>
+              <h3>Wi-Fi Gratuito</h3>
+              <p>Internet de alta velocidade</p>
+            </li>
+            <li class="amenity-card">
+              <div class="amenity-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/>
+                </svg>
+              </div>
+              <h3>Café da Manhã</h3>
+              <p>Incluso na diária</p>
+            </li>
+            <li class="amenity-card">
+              <div class="amenity-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>
+                </svg>
+              </div>
+              <h3>Estacionamento</h3>
+              <p>Gratuito e seguro</p>
+            </li>
+            <li class="amenity-card">
+              <div class="amenity-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="16" cy="4" r="1"/><path d="m18 19 1-7-6 1"/><path d="m5 8 3-3 5.5 3-2.36 3.5"/><path d="M4.24 14.5a5 5 0 0 0 6.88 6"/><path d="M13.76 17.5a5 5 0 0 0-6.88-6"/>
+                </svg>
+              </div>
+              <h3>Acessibilidade</h3>
+              <p>Estrutura adaptada</p>
+            </li>
+            <li class="amenity-card">
+              <div class="amenity-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>
+                </svg>
+              </div>
+              <h3>Piscina Externa</h3>
+              <p>Para seu lazer</p>
+            </li>
+            <li class="amenity-card">
+              <div class="amenity-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/>
+                </svg>
+              </div>
+              <h3>Ar-condicionado</h3>
+              <p>Em todos os quartos</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ═══ BOOKING ═══ -->
+      <section id="reservas" class="linen-bg">
+        <div class="container">
+          <article class="booking__card">
+            <div class="booking__img" role="img" aria-label="Quarto do hotel"></div>
+            <div class="booking__body">
+              <span class="section-label">Reserve já</span>
+              <h2 class="booking__heading">Garanta sua estadia</h2>
+              <div class="booking__price-block">
+                <p>
+                  <span class="booking__price">R$ 250</span>
+                  <span class="booking__per">/noite</span>
+                </p>
+                <p class="booking__tag">
+                  <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                  </svg>
+                  Cancelamento gratuito
+                </p>
+              </div>
+              <ul class="booking__features">
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/>
+                  </svg>
+                  Café da manhã incluso
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/>
+                  </svg>
+                  Wi-Fi gratuito
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                  </svg>
+                  Check-out até 12h
+                </li>
+              </ul>
+              <a href="#reservas" class="btn btn-gold booking__cta">
+                Verificar Disponibilidade
+              </a>
+              <p class="booking__note">Melhor preço garantido • Sem taxas escondidas</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ═══ LOCATION ═══ -->
+      <section id="localizacao" class="location">
+        <div class="container">
+          <div class="location__grid">
+            <div>
+              <span class="section-label">Localização</span>
+              <h2 class="location__heading">Encontre-nos</h2>
+              <div class="location__details">
+                <div class="location__item">
+                  <div class="location__item-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3>Endereço</h3>
+                    <address>
+                      Av. das Montanhas, 1200<br />
+                      Serra da Esperança, MG<br />
+                      CEP 00000-000
+                    </address>
+                  </div>
+                </div>
+                <div class="location__item">
+                  <div class="location__item-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3>Telefone</h3>
+                    <p><a href="tel:+5500000000000">(00) 00000-0000</a></p>
+                  </div>
+                </div>
+                <div class="location__item">
+                  <div class="location__item-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3>Horários</h3>
+                    <p>Check-in: a partir das 14h<br />Check-out: até 12h</p>
+                  </div>
+                </div>
+              </div>
+              <a href="#" class="location__map-link">
+                Ver no Google Maps
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                </svg>
+              </a>
+            </div>
+
+            <div class="location__map-wrap">
+              <svg class="location__map-placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+              <p>Mapa do Google Maps<br /><small style="opacity:0.5">Inserir iframe real na integração com o cliente</small></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ TESTIMONIALS ═══ -->
+      <section class="testimonials linen-bg">
+        <div class="container">
+          <div class="section-intro section-intro--center">
+            <span class="section-label">Depoimentos</span>
+            <h2 class="testimonials__heading">O que nossos hóspedes dizem</h2>
+            <div class="rating-pill" aria-label="Avaliação média 4,5 com 320 avaliações">
+              <span class="rating-pill__score">4,5</span>
+              <div class="stars" aria-hidden="true">
+                <svg class="star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+              </div>
+              <div class="rating-pill__divider" aria-hidden="true"></div>
+              <p class="rating-pill__count"><strong>320</strong> avaliações</p>
+            </div>
+          </div>
+
+          <div class="testimonials__grid">
+            <article class="testimonial-card">
+              <svg class="testimonial-card__quote-icon" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/>
+                <path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/>
+              </svg>
+              <blockquote>
+                <p>
+                  Atendimento excepcional! Me senti em casa desde o primeiro
+                  momento. O café da manhã é delicioso, com pães de queijo
+                  quentinhos. Voltarei com certeza!
+                </p>
+              </blockquote>
+              <div class="testimonial-card__meta">
+                <address class="testimonial-card__author" style="font-style: normal">
+                  <strong>Maria Helena S.</strong>
+                  <time datetime="2025-01">Janeiro 2025</time>
+                </address>
+                <div class="stars" aria-label="5 estrelas">
+                  <svg class="star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+                  <svg class="star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+                  <svg class="star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+                  <svg class="star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+                  <svg class="star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+                </div>
+              </div>
+            </article>
+
+            <article class="testimonial-card">
+              <svg class="testimonial-card__quote-icon" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/>
+                <path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/>
+              </svg>
+              <blockquote>
+                <p>
+                  Localização perfeita para conhecer a serra. Quartos
+                  limpos, confortáveis e a equipe muito atenciosa. Recomendo para toda a família!
+                </p>
+              </blockquote>
+              <div class="testimonial-card__meta">
+                <address class="testimonial-card__author" style="font-style: normal">
+                  <strong>Carlos Eduardo M.</strong>
+                  <time datetime="2024-12">Dezembro 2024</time>
+                </address>
+                <div class="stars" aria-label="5 estrelas">
+                  <svg class="star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+                  <svg class="star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+                  <svg class="star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+                  <svg class="star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+                  <svg class="star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+                </div>
+              </div>
+            </article>
+
+            <article class="testimonial-card">
+              <svg class="testimonial-card__quote-icon" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/>
+                <path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/>
+              </svg>
+              <blockquote>
+                <p>
+                  Ótimo custo-benefício! Piscina agradável e café da manhã
+                  variado. A hospitalidade mineira faz toda a diferença. Super indico!
+                </p>
+              </blockquote>
+              <div class="testimonial-card__meta">
+                <address class="testimonial-card__author" style="font-style: normal">
+                  <strong>Ana Paula R.</strong>
+                  <time datetime="2024-11">Novembro 2024</time>
+                </address>
+                <div class="stars" aria-label="4 estrelas">
+                  <svg class="star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+                  <svg class="star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+                  <svg class="star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+                  <svg class="star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+                  <svg class="star star--empty" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ═══ FOOTER ═══ -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="site-footer__grid">
+          <div class="site-footer__brand">
+            <h2>Hotel Vista Verde</h2>
+            <p>Serra da Esperança, MG</p>
+            <span>Seu refúgio nas montanhas de Minas Gerais, onde a hospitalidade encontra o conforto.</span>
+          </div>
+          <div>
+            <h4>Contato</h4>
+            <address>
+              Av. das Montanhas, 1200<br />
+              Serra da Esperança, MG — 00000-000<br />
+              <a href="tel:+5500000000000">(00) 00000-0000</a>
+            </address>
+          </div>
+          <div>
+            <h4>Informações</h4>
+            <div class="site-footer__info">
+              <p>Check-in: a partir das 14h</p>
+              <p>Check-out: até 12h</p>
+              <a href="#">
+                Verificar disponibilidade
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="site-footer__bottom">
+          <p class="site-footer__copy">
+            © 2025 Hotel Vista Verde — Projeto fictício para portfólio. Todos os direitos reservados.
+          </p>
+          <div class="site-footer__rating">
+            <div class="stars" aria-label="4,5 estrelas no Google">
+              <svg class="star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+              <svg class="star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+              <svg class="star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+              <svg class="star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+              <svg class="star star--half" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+            </div>
+            <span>4,5 no Google</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ═══ WhatsApp FAB ═══ -->
+    <a
+      href="#"
+      class="whatsapp-fab"
+      aria-label="Contato via WhatsApp"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+      </svg>
+      <span class="whatsapp-fab__tooltip">Fale conosco</span>
+    </a>
+  </body>
+</html>
